@@ -1,0 +1,56 @@
+services:
+  stateful_db:
+    image: postgres:16-alpine
+    container_name: psi_pid_db
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=128MB", "-c", "synchronous_commit=off"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d appdb"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  web_api:
+    build: ./app
+    container_name: psi_pid_web
+    depends_on:
+      stateful_db:
+        condition: service_healthy
+    environment:
+      DB_HOST: stateful_db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-appdb}
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASS: ${POSTGRES_PASSWORD:-postgres}
+      CPU_WORK_ITERS: ${CPU_WORK_ITERS:-4500}
+      SLO_MS: "200.0"
+      METRICS_WINDOW_SEC: "10.0"
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)\""]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  batch_worker:
+    build: ./worker
+    container_name: psi_pid_worker
+    ports:
+      - "127.0.0.1:8001:8001"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001', timeout=2)\""]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pg_data:

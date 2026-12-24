@@ -1,0 +1,5 @@
+method,scenario,n_trials,oom_crashes_mean,oom_crashes_std,restarts_mean,restarts_std,avg_ms_mean,avg_ms_std,p95_ms_mean,p95_ms_std,p99_ms_mean,p99_ms_std,slo_break_pct_mean,slo_break_pct_std,nr_throttled_mean,nr_throttled_std,throttled_ms_mean,throttled_ms_std,settling_sec_mean,settling_sec_std,bounces_mean,bounces_std,loop_ms_mean,loop_ms_std,ctrl_cpu_pct_mean,ctrl_cpu_pct_std,ctrl_rss_mb_mean,ctrl_rss_mb_std,ram_saved_pct
+psi_pid,burst,1,0,0,0,0,450.934,0,1000,0,1100,0,63.953,0,0,0,0,0,56,0,2,0,2.589,0,0.111,0,23.92,0,76.59
+psi_pid,noisy,1,0,0,0,0,1419.829,0,2800,0,3500,0,98.387,0,0,0,0,0,24,0,1,0,22.456,0,0.813,0,23.95,0,-6.85
+static,burst,1,0,0,0,0,537.331,0,1300,0,1800,0,65.116,0,25,0,596.966,0,56,0,0,0,3.937,0,0.125,0,24.25,0,0
+static,noisy,1,23,0,0,0,473.959,0,1300,0,1700,0,95.775,0,750,0,226519.787,0,74,0,0,0,9.248,0,0.192,0,24.2,0,0

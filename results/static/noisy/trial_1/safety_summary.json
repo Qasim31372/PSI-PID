@@ -1,0 +1,14 @@
+{
+  "psi_pid_web": {
+    "restart_count": 0,
+    "oom_killed": false
+  },
+  "psi_pid_db": {
+    "restart_count": 0,
+    "oom_killed": false
+  },
+  "psi_pid_worker": {
+    "restart_count": 0,
+    "oom_killed": true
+  }
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use PSI-PID or this benchmark suite in your research, please cite our paper."
+title: "PSI-PID: Feedback Control Framework for Adaptive Multi-Resource Allocation in Docker-Based Cloud Environments"
+type: software
+authors:
+  - family-names: "Qasim"
+    given-names: "Muhammad"
+    email: "mq8840@gmail.com"
+    affiliation: "Department of Information Technology, Riphah International University, Muzaffargarh, Pakistan"
+repository-code: "https://github.com/Qasim31372/PSI-PID"
+keywords:
+  - Docker containers
+  - Linux cgroups v2
+  - Pressure Stall Information
+  - PID feedback control
+  - noisy-neighbor isolation
+  - vertical autoscaling
+license: MIT
