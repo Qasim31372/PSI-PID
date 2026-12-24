@@ -1,7 +1,10 @@
 cff-version: 1.2.0
 message: "If you use PSI-PID or this benchmark suite in your research, please cite our paper."
-title: "PSI-PID: Feedback Control Framework for Adaptive Multi-Resource Allocation in Docker-Based Cloud Environments"
+title: "Feedback Control Framework for Adaptive Multi-Resource Allocation in Docker-Based Cloud Environments"
 type: software
+doi: "10.5281/zenodo.25606641"
+url: "https://doi.org/10.5281/zenodo.25606641"
+date-released: "2026-12-24"
 authors:
   - family-names: "Qasim"
     given-names: "Muhammad"
@@ -16,3 +19,13 @@ keywords:
   - noisy-neighbor isolation
   - vertical autoscaling
 license: MIT
+preferred-citation:
+  type: article
+  title: "Feedback Control Framework for Adaptive Multi-Resource Allocation in Docker-Based Cloud Environments"
+  authors:
+    - family-names: "Qasim"
+      given-names: "Muhammad"
+      affiliation: "Department of Information Technology, Riphah International University, Muzaffargarh, Pakistan"
+  year: 2026
+  doi: "10.5281/zenodo.25606641"
+  url: "https://doi.org/10.5281/zenodo.25606641"

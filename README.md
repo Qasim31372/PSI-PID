@@ -1,5 +1,11 @@
 # PSI-PID Adaptive Multi-Resource Control Experiment Suite
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25606641.svg)](https://doi.org/10.5281/zenodo.25606641)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Official open-source implementation and reproducible benchmark suite for the paper:
+> **Muhammad Qasim**, *"Feedback Control Framework for Adaptive Multi-Resource Allocation in Docker-Based Cloud Environments,"* Department of Information Technology, Riphah International University, Pakistan, 2026. **DOI:** [10.5281/zenodo.25606641](https://doi.org/10.5281/zenodo.25606641)
+
 Complete reproducible system-building and benchmarking framework for **PSI-PID** (Six-Layer Linux cgroups v2 Pressure Stall Information + Dual Discrete PID Controller) vs. four baselines across three workload scenarios on Ubuntu 22.04/24.04 LTS (Kernel 6.1+).
 
 ## Directory Structure
@@ -70,4 +76,17 @@ psi_pid_experiment/
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+## Citation (BibTeX)
+
+```bibtex
+@misc{qasim2026psipid,
+  author       = {Qasim, Muhammad},
+  title        = {{Feedback Control Framework for Adaptive Multi-Resource Allocation in Docker-Based Cloud Environments}},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25606641},
+  url          = {https://doi.org/10.5281/zenodo.25606641}
+}
 ```
